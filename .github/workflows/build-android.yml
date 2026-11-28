@@ -1,0 +1,54 @@
+
+name: Build Emu Joset3814 Android
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, master]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/checkout@v4
+        with:
+          repository: brunodev85/winlator
+          ref: main
+          path: engine
+          submodules: recursive
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: android-actions/setup-android@v3
+
+      - name: Install tools
+        run: |
+          yes | sdkmanager --licenses || true
+          sdkmanager --install "platforms;android-35" "build-tools;35.0.0" "ndk;24.0.8215888" "cmake;3.22.1"
+
+      - name: Integrate Joset3814
+        run: |
+          chmod +x scripts/patch-engine.sh
+          ./scripts/patch-engine.sh engine
+
+      - name: Build APK
+        working-directory: engine/app
+        run: |
+          chmod +x gradlew
+          ./gradlew --no-daemon assembleDebug
+          mkdir -p ../../dist
+          find app/build/outputs/apk/debug -name '*.apk' -exec cp {} ../../dist/ \;
+          test -n "$(find ../../dist -name '*.apk' -print -quit)"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: EmuJoset3814-APK
+          path: dist/*.apk
