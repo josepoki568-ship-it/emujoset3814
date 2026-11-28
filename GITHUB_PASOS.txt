@@ -1,0 +1,16 @@
+PASOS PARA GENERAR LA APK
+
+1) Extrae este ZIP en tu PC.
+2) Sube TODO el contenido extraído a la raíz del repositorio GitHub. Debe quedar visible la carpeta oculta .github junto a overlay y scripts.
+3) Comprueba que exista esta ruta exacta: .github/workflows/build-android.yml
+4) En GitHub abre la pestaña Actions.
+5) Selecciona "Build Emu Joset3814 Android". Si el push ya inició una ejecución, abre esa ejecución; si no, pulsa Run workflow.
+6) Cuando termine en verde, abre la ejecución y descarga el artefacto "EmuJoset3814-APK".
+7) Extrae el ZIP del artefacto y busca el archivo .apk.
+
+IMPORTANTE:
+- No subas solamente el ZIP original si quieres que el workflow incluido se active automáticamente. GitHub no ejecuta workflows que estén dentro de un ZIP comprimido.
+- Sube los archivos y carpetas extraídos, conservando .github/workflows/build-android.yml.
+- El workflow clona el motor público Winlator, integra la interfaz y ejecuta Gradle assembleDebug.
+- El archivo APK no está incluido en el ZIP del proyecto; se genera en GitHub Actions si todos los pasos terminan correctamente.
+- Esta compilación está configurada para ARM64 y es una APK de depuración.

@@ -1,0 +1,16 @@
+ESTADO DE ESTA ENTREGA CORREGIDA
+
+- Incluye el workflow .github/workflows/build-android.yml.
+- El workflow descarga el código público del motor Winlator y sus submódulos.
+- El script de integración apunta al módulo Android correcto: engine/app/app/src/main.
+- El flujo compila el módulo Android :app con Gradle assembleDebug.
+- La salida APK se recoge desde engine/app/app/build/outputs/apk/debug/ y se publica como artefacto EmuJoset3814-APK.
+- La APK final NO está incluida en este ZIP: se genera en GitHub Actions si el workflow termina correctamente.
+- No se ha ejecutado una compilación completa en GitHub ni se ha probado en un teléfono desde esta sesión.
+- La compilación depende de que el repositorio upstream y sus submódulos estén disponibles y mantengan una estructura compatible.
+
+Validaciones locales de esta entrega:
+- Sintaxis shell de scripts/patch-engine.sh: correcta (bash -n).
+- El script de parcheo fue probado contra una estructura de proyecto representativa.
+- AndroidManifest.xml resultante: XML válido.
+- No equivale a una compilación Android completa.
